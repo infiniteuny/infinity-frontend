@@ -122,7 +122,7 @@ export const authServerDataSourceImpl = (
             clientSecret: process.env.BETTER_AUTH_INFINITE_SSO_SECRET!,
             discoveryUrl: process.env.BETTER_AUTH_INFINITE_SSO_DISCOVERY_URL!,
             requireIdTokenVerification: true,
-            scopes: ['openid', 'email', 'profile', 'goauthentik.io/api'],
+            scopes: ['openid', 'email', 'profile', 'offline_access', 'goauthentik.io/api'],
             accessType: 'offline',
             getUserInfo: async (tokens) => {
               const idTokenPayload = tokens.idToken?.split('.')[1];
