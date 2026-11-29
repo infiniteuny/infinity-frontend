@@ -71,6 +71,7 @@ export const SYMBOLS = {
   GetAchievementLeaderboardYears: Symbol.for('GetAchievementLeaderboardYears'),
   GetAchievementLeaderboards: Symbol.for('GetAchievementLeaderboards'),
   GetAchievements: Symbol.for('GetAchievements'),
+  GetApplications: Symbol.for('GetApplications'),
   GetCommunityGroup: Symbol.for('GetCommunityGroup'),
   GetCommunityGroupAdmin: Symbol.for('GetCommunityGroupAdmin'),
   GetCommunityGroupAdmins: Symbol.for('GetCommunityGroupAdmins'),

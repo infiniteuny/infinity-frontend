@@ -69,6 +69,7 @@ export * from './get-achievement';
 export * from './get-achievement-leaderboard-years';
 export * from './get-achievement-leaderboards';
 export * from './get-achievements';
+export * from './get-applications';
 export * from './get-community-group';
 export * from './get-community-groups';
 export * from './get-community-group-members';
