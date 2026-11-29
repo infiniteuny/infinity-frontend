@@ -1,3 +1,4 @@
+export * from './apps-drawer';
 export * from './discord-icon';
 export * from './icon';
 export * from './infinite-logo';

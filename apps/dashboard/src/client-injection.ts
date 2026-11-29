@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import { Container } from 'inversify';
 import {
   AchievementRepository,
+  ApplicationRepository,
   AuthRepository,
   ConfigRepository,
   CommunityGroupAdminMemberRepository,
@@ -40,6 +41,7 @@ import {
 } from '@infiniteuny/infinity-domain';
 import {
   AchievementRepositoryImpl,
+  ApplicationRepositoryImpl,
   AuthRepositoryImpl,
   ConfigRepositoryImpl,
   CommunityGroupAdminMemberRepositoryImpl,
@@ -144,6 +146,7 @@ import {
   DeleteUserPersona,
   ExtendUserMembership,
   GetAchievements,
+  GetApplications,
   GetCommunityGroupAdmins,
   GetCommunityGroups,
   GetCompetition,
@@ -219,6 +222,8 @@ import {
 import {
   AuthClientDataSource,
   authClientDataSourceImpl,
+  AuthentikCoreApiDataSource,
+  authentikCoreApiDataSourceImpl,
   InfinityApiDataSource,
   infinityApiDataSourceImpl,
   SessionStorageDataSource,
@@ -348,6 +353,7 @@ clientContainer.bind<DeleteUserPermission>(SYMBOLS.DeleteUserPermission).to(Dele
 clientContainer.bind<DeleteUserPersona>(SYMBOLS.DeleteUserPersona).to(DeleteUserPersona);
 clientContainer.bind<ExtendUserMembership>(SYMBOLS.ExtendUserMembership).to(ExtendUserMembership);
 clientContainer.bind<GetAchievements>(SYMBOLS.GetAchievements).to(GetAchievements);
+clientContainer.bind<GetApplications>(SYMBOLS.GetApplications).to(GetApplications);
 clientContainer.bind<GetCommunityGroups>(SYMBOLS.GetCommunityGroups).to(GetCommunityGroups);
 clientContainer
   .bind<GetCommunityGroupMembers>(SYMBOLS.GetCommunityGroupMembers)
@@ -470,6 +476,9 @@ clientContainer.bind<UpdateUser>(SYMBOLS.UpdateUser).to(UpdateUser);
 clientContainer
   .bind<AchievementRepository>(SYMBOLS.AchievementRepository)
   .to(AchievementRepositoryImpl);
+clientContainer
+  .bind<ApplicationRepository>(SYMBOLS.ApplicationRepository)
+  .to(ApplicationRepositoryImpl);
 clientContainer.bind<ConfigRepository>(SYMBOLS.ConfigRepository).to(ConfigRepositoryImpl);
 clientContainer.bind<AuthRepository>(SYMBOLS.AuthRepository).to(AuthRepositoryImpl);
 clientContainer
@@ -556,6 +565,9 @@ clientContainer.bind<UserRepository>(SYMBOLS.UserRepository).to(UserRepositoryIm
 clientContainer
   .bind<AuthClientDataSource>(SYMBOLS.AuthDataSource)
   .toConstantValue(authClientDataSourceImpl);
+clientContainer
+  .bind<AuthentikCoreApiDataSource>(SYMBOLS.AuthentikCoreApiDataSource)
+  .toConstantValue(authentikCoreApiDataSourceImpl);
 clientContainer
   .bind<InfinityApiDataSource>(SYMBOLS.InfinityApiDataSource)
   .toConstantValue(infinityApiDataSourceImpl);

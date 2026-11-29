@@ -2,6 +2,13 @@
 
 import Link from 'next/link';
 import {
+  ApplicationDto,
+  ApplicationMapper,
+  SessionDto,
+  SessionMapper,
+} from '@infiniteuny/infinity-infrastructure/dtos';
+import { AppsDrawer, AppsDrawerItem, InfiniteTextLogo } from '@infiniteuny/infinity-ui';
+import {
   Avatar,
   Box,
   Button,
@@ -19,23 +26,22 @@ import {
 } from '@mui/material';
 import {
   CloseRounded,
+  ContrastOutlined,
   DarkModeOutlined,
   LightModeOutlined,
   LoginRounded,
   LogoutRounded,
   OpenInNewRounded,
   PersonRounded,
-  ContrastOutlined,
 } from '@mui/icons-material';
 import { ClickableViewTile } from './clickable-view-tile';
 import { clientContainer } from '@app/client-injection';
-import { GetSession, Login, Logout } from '@infiniteuny/infinity-application';
-import { InfiniteTextLogo } from '@infiniteuny/infinity-ui';
+import { GetApplications, GetSession, Login, Logout } from '@infiniteuny/infinity-application';
 import { isRight } from 'effect/Either';
 import { NavbarDropdownMenu } from './navbar-dropdown-menu';
 import { NavbarMenu } from './navbar-menu';
-import { NestedMenu, PathMenu, Session, UrlMenu } from '@infiniteuny/infinity-domain';
-import { SessionDto, SessionMapper } from '@infiniteuny/infinity-infrastructure';
+import { Application, NestedMenu, PathMenu, Session, UrlMenu } from '@infiniteuny/infinity-domain';
+import { sortApplications } from '@infiniteuny/infinity-utils';
 import { SYMBOLS } from '@config';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -62,22 +68,74 @@ const THEME_TOOLTIPS: Record<ThemeMode, string> = {
   system: 'Beralih ke Mode Terang',
 };
 
+const DEFAULT_GUEST_APPLICATIONS: AppsDrawerItem[] = [
+  {
+    id: 'dashboard',
+    name: 'Dashboard',
+    launchUrl: 'https://dash.infiniteuny.id',
+    icon: {
+      light: '/assets/images/infinity-light.svg',
+      dark: '/assets/images/infinity-dark.svg',
+    },
+  },
+  {
+    id: 'docs',
+    name: 'Docs',
+    launchUrl: 'https://docs.infiniteuny.id',
+    icon: {
+      light: '/assets/images/outline-light.svg',
+      dark: '/assets/images/outline-dark.svg',
+    },
+  },
+  {
+    id: 'unyku',
+    name: 'UNYKU',
+    launchUrl: 'https://unyku.id',
+    icon: {
+      light: '/assets/images/unyku-light.svg',
+      dark: '/assets/images/unyku-dark.svg',
+    },
+  },
+];
+
 type Props = {
   menus?: (PathMenu | UrlMenu | NestedMenu<Omit<PathMenu, 'icon'> | Omit<UrlMenu, 'icon'>>)[];
   session?: SessionDto;
+  applications?: ApplicationDto[];
   mobileOpen?: boolean;
   onToggleDrawer?: () => void;
 };
 
-export function Navbar({ menus, session, mobileOpen = false, onToggleDrawer }: Props) {
+export function Navbar({
+  menus,
+  session,
+  applications,
+  mobileOpen = false,
+  onToggleDrawer,
+}: Props) {
   const getSession = useMemo(() => clientContainer.get<GetSession>(SYMBOLS.GetSession), []);
+  const getApplications = useMemo(
+    () => clientContainer.get<GetApplications>(SYMBOLS.GetApplications),
+    [],
+  );
   const login = useMemo(() => clientContainer.get<Login>(SYMBOLS.Login), []);
   const logout = useMemo(() => clientContainer.get<Logout>(SYMBOLS.Logout), []);
   const serverSession = useMemo(
     () => (session ? SessionMapper.fromDtoToDomain(session) : undefined),
     [session],
   );
+  const serverApplications = useMemo(
+    () =>
+      applications
+        ? sortApplications(applications.map(ApplicationMapper.fromDtoToDomain))
+        : undefined,
+    [applications],
+  );
   const [clientSession, setClientSession] = useState<Session | null | undefined>(undefined);
+  const [clientApplications, setClientApplications] = useState<Application[] | null | undefined>(
+    undefined,
+  );
+  const [isFetchingClientApps, setIsFetchingClientApps] = useState(false);
   const parsedSession = clientSession === undefined ? serverSession : (clientSession ?? undefined);
   const [isCheckingSso, setIsCheckingSso] = useState(() => !serverSession && !hasCheckedSilentSso);
   const router = useRouter();
@@ -111,6 +169,15 @@ export function Navbar({ menus, session, mobileOpen = false, onToggleDrawer }: P
           const sessionResult = await getSession.execute();
           if (isRight(sessionResult)) {
             setClientSession(sessionResult.right);
+            setIsFetchingClientApps(true);
+            try {
+              const appsResult = await getApplications.execute({ perPage: 100 });
+              if (isRight(appsResult)) {
+                setClientApplications(sortApplications(appsResult.right[0]));
+              }
+            } finally {
+              setIsFetchingClientApps(false);
+            }
           }
           router.refresh();
         }
@@ -118,7 +185,7 @@ export function Navbar({ menus, session, mobileOpen = false, onToggleDrawer }: P
         setIsCheckingSso(false);
       }
     })();
-  }, [getSession, login, parsedSession, router]);
+  }, [getApplications, getSession, login, parsedSession, router]);
 
   const currentMode: ThemeMode = mode ?? 'system';
 
@@ -142,9 +209,20 @@ export function Navbar({ menus, session, mobileOpen = false, onToggleDrawer }: P
   const handleLogout = async () => {
     setAnchorEl(null);
     setClientSession(null);
+    setClientApplications(null);
     await logout.execute();
     router.refresh();
   };
+
+  const displayedApplications: AppsDrawerItem[] = parsedSession
+    ? (clientApplications ?? serverApplications ?? [])
+    : DEFAULT_GUEST_APPLICATIONS;
+  const isAppsLoading =
+    isCheckingSso ||
+    (Boolean(parsedSession) &&
+      isFetchingClientApps &&
+      clientApplications == null &&
+      serverApplications == null);
 
   return (
     <Box component="nav" className="flex items-center justify-end gap-2 lg:ml-4 lg:grow">
@@ -175,6 +253,14 @@ export function Navbar({ menus, session, mobileOpen = false, onToggleDrawer }: P
           )}
         </IconButton>
       </Tooltip>
+
+      <AppsDrawer
+        apps={displayedApplications}
+        isLoading={isAppsLoading}
+        tooltipTitle="Aplikasi INFINITE"
+        ariaLabel="Aplikasi INFINITE"
+        emptyText="Belum ada aplikasi tersedia."
+      />
 
       {isCheckingSso ? (
         <Box className="p-1" aria-label="Loading account">

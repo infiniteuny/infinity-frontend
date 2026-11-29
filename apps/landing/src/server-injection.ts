@@ -3,6 +3,8 @@ import { AuthController, AuthControllerImpl } from '@app/presentation/controller
 import { Container } from 'inversify';
 import { SYMBOLS } from '@config';
 import {
+  AuthentikCoreApiDataSource,
+  authentikCoreApiDataSourceImpl,
   AuthServerDataSource,
   authServerDataSourceImpl,
   InfinityApiDataSource,
@@ -11,6 +13,7 @@ import {
 import {
   AchievementLeaderboardRepository,
   AchievementRepository,
+  ApplicationRepository,
   AuthRepository,
   CommunityGroupAdminMemberRepository,
   CommunityGroupAdminRepository,
@@ -31,6 +34,7 @@ import {
 import {
   AchievementLeaderboardRepositoryImpl,
   AchievementRepositoryImpl,
+  ApplicationRepositoryImpl,
   AuthRepositoryImpl,
   CommunityGroupAdminMemberRepositoryImpl,
   CommunityGroupAdminRepositoryImpl,
@@ -53,6 +57,7 @@ import {
   GetAchievementLeaderboardYears,
   GetAchievementLeaderboards,
   GetAchievements,
+  GetApplications,
   GetCommunityGroupAdminMembers,
   GetCommunityGroupAdmins,
   GetCommunityGroupMembers,
@@ -88,6 +93,9 @@ serverContainer
   })
   .inSingletonScope();
 serverContainer
+  .bind<AuthentikCoreApiDataSource>(SYMBOLS.AuthentikCoreApiDataSource)
+  .toConstantValue(authentikCoreApiDataSourceImpl);
+serverContainer
   .bind<InfinityApiDataSource>(SYMBOLS.InfinityApiDataSource)
   .toConstantValue(infinityApiDataSourceImpl);
 
@@ -104,6 +112,9 @@ serverContainer
 serverContainer
   .bind<AchievementRepository>(SYMBOLS.AchievementRepository)
   .to(AchievementRepositoryImpl);
+serverContainer
+  .bind<ApplicationRepository>(SYMBOLS.ApplicationRepository)
+  .to(ApplicationRepositoryImpl);
 serverContainer.bind<AuthRepository>(SYMBOLS.AuthRepository).to(AuthRepositoryImpl);
 serverContainer
   .bind<CommunityGroupAdminMemberRepository>(SYMBOLS.CommunityGroupAdminMemberRepository)
@@ -154,6 +165,7 @@ serverContainer
   .bind<GetAchievementLeaderboards>(SYMBOLS.GetAchievementLeaderboards)
   .to(GetAchievementLeaderboards);
 serverContainer.bind<GetAchievements>(SYMBOLS.GetAchievements).to(GetAchievements);
+serverContainer.bind<GetApplications>(SYMBOLS.GetApplications).to(GetApplications);
 serverContainer
   .bind<GetCommunityGroupAdminMembers>(SYMBOLS.GetCommunityGroupAdminMembers)
   .to(GetCommunityGroupAdminMembers);

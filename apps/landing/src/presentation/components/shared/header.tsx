@@ -3,17 +3,18 @@
 import NextLink from 'next/link';
 import { APP } from '@config';
 import { AppBar, IconButton, Link, Toolbar } from '@mui/material';
+import { ApplicationDto, SessionDto } from '@infiniteuny/infinity-infrastructure/dtos';
 import { InfiniteTextLogo } from '@infiniteuny/infinity-ui';
 import { MenuRounded } from '@mui/icons-material';
 import { Navbar } from './navbar';
-import { SessionDto } from '@infiniteuny/infinity-infrastructure';
 import { useEffect, useState } from 'react';
 
 type Props = {
   session?: SessionDto;
+  applications?: ApplicationDto[];
 };
 
-export function Header({ session }: Props) {
+export function Header({ session, applications }: Props) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -70,6 +71,7 @@ export function Header({ session }: Props) {
         <Navbar
           menus={APP.nav.menus}
           session={session}
+          applications={applications}
           mobileOpen={mobileOpen}
           onToggleDrawer={handleToggleDrawer}
         />

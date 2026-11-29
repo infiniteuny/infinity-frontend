@@ -4,12 +4,15 @@ import { SYMBOLS } from '@config';
 import {
   AuthClientDataSource,
   authClientDataSourceImpl,
+  AuthentikCoreApiDataSource,
+  authentikCoreApiDataSourceImpl,
   InfinityApiDataSource,
   infinityApiDataSourceImpl,
 } from '@infiniteuny/infinity-infrastructure/datasources/client';
 import {
   AchievementLeaderboardRepository,
   AchievementRepository,
+  ApplicationRepository,
   AuthRepository,
   CommunityGroupAdminMemberRepository,
   CommunityGroupAdminRepository,
@@ -23,6 +26,7 @@ import {
 import {
   AchievementLeaderboardRepositoryImpl,
   AchievementRepositoryImpl,
+  ApplicationRepositoryImpl,
   AuthRepositoryImpl,
   CommunityGroupAdminMemberRepositoryImpl,
   CommunityGroupAdminRepositoryImpl,
@@ -38,6 +42,7 @@ import {
   GetAchievementLeaderboardYears,
   GetAchievementLeaderboards,
   GetAchievements,
+  GetApplications,
   GetCommunityGroupAdminMembers,
   GetCommunityGroupAdmins,
   GetCompetitionInstances,
@@ -59,6 +64,9 @@ clientContainer
   .bind<AuthClientDataSource>(SYMBOLS.AuthDataSource)
   .toConstantValue(authClientDataSourceImpl);
 clientContainer
+  .bind<AuthentikCoreApiDataSource>(SYMBOLS.AuthentikCoreApiDataSource)
+  .toConstantValue(authentikCoreApiDataSourceImpl);
+clientContainer
   .bind<InfinityApiDataSource>(SYMBOLS.InfinityApiDataSource)
   .toConstantValue(infinityApiDataSourceImpl);
 
@@ -69,6 +77,9 @@ clientContainer
 clientContainer
   .bind<AchievementRepository>(SYMBOLS.AchievementRepository)
   .to(AchievementRepositoryImpl);
+clientContainer
+  .bind<ApplicationRepository>(SYMBOLS.ApplicationRepository)
+  .to(ApplicationRepositoryImpl);
 clientContainer.bind<AuthRepository>(SYMBOLS.AuthRepository).to(AuthRepositoryImpl);
 clientContainer
   .bind<CommunityGroupAdminMemberRepository>(SYMBOLS.CommunityGroupAdminMemberRepository)
@@ -100,6 +111,7 @@ clientContainer
   .bind<GetAchievementLeaderboards>(SYMBOLS.GetAchievementLeaderboards)
   .to(GetAchievementLeaderboards);
 clientContainer.bind<GetAchievements>(SYMBOLS.GetAchievements).to(GetAchievements);
+clientContainer.bind<GetApplications>(SYMBOLS.GetApplications).to(GetApplications);
 clientContainer
   .bind<GetCommunityGroupAdminMembers>(SYMBOLS.GetCommunityGroupAdminMembers)
   .to(GetCommunityGroupAdminMembers);

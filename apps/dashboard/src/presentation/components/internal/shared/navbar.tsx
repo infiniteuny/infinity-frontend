@@ -22,6 +22,7 @@ import {
   PersonRounded,
   ContrastOutlined,
 } from '@mui/icons-material';
+import { AppsDrawer } from '@infiniteuny/infinity-ui';
 import { ClickableViewTile } from './clickable-view-tile';
 import { useMemo, useState } from 'react';
 import { clientContainer } from '@app/client-injection';
@@ -64,6 +65,7 @@ export function InternalNavbar({ menus }: Props) {
   const { mode, setMode } = useColorScheme();
 
   const session = useInternalStore((s) => s.session);
+  const applications = useInternalStore((s) => s.applications);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const open = Boolean(anchorEl);
@@ -138,6 +140,7 @@ export function InternalNavbar({ menus }: Props) {
           )}
         </IconButton>
       </Tooltip>
+      <AppsDrawer apps={applications} />
       <IconButton
         onClick={handleClick}
         size="small"

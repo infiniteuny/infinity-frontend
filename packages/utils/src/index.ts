@@ -10,3 +10,4 @@ export * from './plain-text-to-tiptap-doc';
 export * from './resolve-url';
 export * from './sanitize-callback-url';
 export * from './sanitize-menus';
+export * from './sort-applications';

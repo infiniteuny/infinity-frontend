@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import { AuthController, AuthControllerImpl } from '@app/presentation/controllers';
 import {
   AchievementRepository,
+  ApplicationRepository,
   AuthRepository,
   ConfigRepository,
   CommunityGroupAdminMemberRepository,
@@ -39,6 +40,7 @@ import {
 } from '@infiniteuny/infinity-domain';
 import {
   AchievementRepositoryImpl,
+  ApplicationRepositoryImpl,
   AuthRepositoryImpl,
   ConfigRepositoryImpl,
   CommunityGroupAdminMemberRepositoryImpl,
@@ -76,6 +78,8 @@ import {
 } from '@infiniteuny/infinity-infrastructure';
 import { Container } from 'inversify';
 import {
+  AuthentikCoreApiDataSource,
+  authentikCoreApiDataSourceImpl,
   AuthServerDataSource,
   authServerDataSourceImpl,
   InfinityApiDataSource,
@@ -136,6 +140,7 @@ import {
   GetCommunityGroup,
   GetAchievement,
   GetAchievements,
+  GetApplications,
   GetCommunityGroupAdmin,
   GetCommunityGroupAdmins,
   GetCommunityGroups,
@@ -276,6 +281,7 @@ serverContainer.bind<CreateUserPermission>(SYMBOLS.CreateUserPermission).to(Crea
 serverContainer.bind<CreateUserPersona>(SYMBOLS.CreateUserPersona).to(CreateUserPersona);
 serverContainer.bind<GetAchievement>(SYMBOLS.GetAchievement).to(GetAchievement);
 serverContainer.bind<GetAchievements>(SYMBOLS.GetAchievements).to(GetAchievements);
+serverContainer.bind<GetApplications>(SYMBOLS.GetApplications).to(GetApplications);
 serverContainer
   .bind<GetCommunityGroupAdmin>(SYMBOLS.GetCommunityGroupAdmin)
   .to(GetCommunityGroupAdmin);
@@ -471,6 +477,9 @@ serverContainer
 serverContainer
   .bind<AchievementRepository>(SYMBOLS.AchievementRepository)
   .to(AchievementRepositoryImpl);
+serverContainer
+  .bind<ApplicationRepository>(SYMBOLS.ApplicationRepository)
+  .to(ApplicationRepositoryImpl);
 serverContainer.bind<ConfigRepository>(SYMBOLS.ConfigRepository).to(ConfigRepositoryImpl);
 serverContainer.bind<AuthRepository>(SYMBOLS.AuthRepository).to(AuthRepositoryImpl);
 serverContainer
@@ -563,6 +572,9 @@ serverContainer
     return authServerDataSourceImpl(getUsers, getUserPermissionsWithToken);
   })
   .inSingletonScope();
+serverContainer
+  .bind<AuthentikCoreApiDataSource>(SYMBOLS.AuthentikCoreApiDataSource)
+  .toConstantValue(authentikCoreApiDataSourceImpl);
 serverContainer
   .bind<InfinityApiDataSource>(SYMBOLS.InfinityApiDataSource)
   .toConstantValue(infinityApiDataSourceImpl);

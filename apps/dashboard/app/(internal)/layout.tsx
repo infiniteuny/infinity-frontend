@@ -1,6 +1,12 @@
 import '@infiniteuny/infinity-ui/styles/globals.css';
-import { APP, FONTS } from '@config';
-import { GetSession } from '@infiniteuny/infinity-application';
+import { APP, FONTS, SYMBOLS } from '@config';
+import {
+  ApplicationDto,
+  ApplicationMapper,
+  SessionDto,
+  SessionMapper,
+} from '@infiniteuny/infinity-infrastructure/dtos';
+import { GetApplications, GetSession } from '@infiniteuny/infinity-application';
 import { GoogleTagManager } from '@next/third-parties/google';
 import { InitColorSchemeScript } from '@mui/material';
 import { InternalFooter, InternalHeader } from '@app/presentation/components/internal/shared';
@@ -11,8 +17,7 @@ import { MuiSetup, SkipToContentButton } from '@infiniteuny/infinity-ui';
 import { ReactNode } from 'react';
 import { redirect } from 'next/navigation';
 import { serverContainer } from '@app/server-injection';
-import { SessionDto, SessionMapper } from '@infiniteuny/infinity-infrastructure/dtos';
-import { SYMBOLS } from '@config';
+import { sortApplications } from '@infiniteuny/infinity-utils';
 import { ToastProvider } from '@app/presentation/components/shared/toast-provider';
 
 type Props = {
@@ -29,14 +34,29 @@ export const metadata: Metadata = {
 
 export default async function InternalLayout({ children }: Props) {
   const getSession = serverContainer.get<GetSession>(SYMBOLS.GetSession);
+  const getApplications = serverContainer.get<GetApplications>(SYMBOLS.GetApplications);
 
-  const sessionResult = await getSession.execute();
+  const [sessionResult, applicationsResult] = await Promise.all([
+    getSession.execute(),
+    getApplications.execute({ perPage: 100 }).catch(() => null),
+  ]);
+
   const session = match(sessionResult, {
     onLeft: () => {
       redirect('/login');
     },
     onRight: (session) => session,
   });
+
+  const applications = applicationsResult
+    ? match(applicationsResult, {
+        onLeft: () => [],
+        onRight: ([data]) =>
+          sortApplications(data).map(
+            (app) => ApplicationMapper.fromDomainToDto(app) as ApplicationDto,
+          ),
+      })
+    : [];
 
   return (
     <html
@@ -47,7 +67,10 @@ export default async function InternalLayout({ children }: Props) {
       <body id="__next" className="bg-(--m3-palette-surfaceContainer-main)">
         <InitColorSchemeScript attribute="class" modeStorageKey="theme-mode" />
         <MuiSetup>
-          <InternalStoreProvider session={SessionMapper.fromDomainToDto(session) as SessionDto}>
+          <InternalStoreProvider
+            session={SessionMapper.fromDomainToDto(session) as SessionDto}
+            applications={applications}
+          >
             <SkipToContentButton />
             <InternalHeader />
             {children}
