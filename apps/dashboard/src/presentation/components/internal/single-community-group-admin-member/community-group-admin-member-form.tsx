@@ -132,17 +132,20 @@ export function CommunityGroupAdminMemberForm({
           },
         });
       } else {
-        const result = await updateCommunityGroupAdminMember.execute(communityGroupAdminMember.id, {
-          userId: data.userId,
-          communityGroupId: data.communityGroupId,
-          photo: data.photo instanceof File ? (data.photo as File) : undefined,
-          animation:
-            data.animation instanceof File
-              ? (data.animation as File)
-              : data.animation === null
-                ? null
-                : undefined,
-        });
+        const result = await updateCommunityGroupAdminMember.execute(
+          communityGroupAdminMember.membership.id,
+          {
+            userId: data.userId,
+            communityGroupId: data.communityGroupId,
+            photo: data.photo instanceof File ? (data.photo as File) : undefined,
+            animation:
+              data.animation instanceof File
+                ? (data.animation as File)
+                : data.animation === null
+                  ? null
+                  : undefined,
+          },
+        );
 
         match(result, {
           onLeft: (error) => {

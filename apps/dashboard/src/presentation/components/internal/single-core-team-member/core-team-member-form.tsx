@@ -118,7 +118,7 @@ export function CoreTeamMemberForm({ coreTeam, initialCoreTeamMember, coreTeamDi
           },
         });
       } else {
-        const result = await updateCoreTeamMember.execute(coreTeamMember.id, {
+        const result = await updateCoreTeamMember.execute(coreTeamMember.membership.id, {
           userId: data.userId,
           coreTeamDivisionId: data.coreTeamDivisionId,
           photo: data.photo instanceof File ? (data.photo as File) : undefined,
