@@ -15,6 +15,7 @@
     }
   },
   "dependencies": {
+    "@goauthentik/api": "2026.8.7",
     "axios": "1.21.1"
   },
   "devDependencies": {

@@ -1,5 +1,6 @@
 export * from './achievement-leaderboard.repository';
 export * from './achievement.repository';
+export * from './application.repository';
 export * from './config.repository';
 export * from './auth.repository';
 export * from './community-group-admin-member.repository';

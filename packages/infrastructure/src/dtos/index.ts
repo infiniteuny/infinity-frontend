@@ -1,5 +1,6 @@
 export * from './achievement-leaderboard.dto';
 export * from './achievement.dto';
+export * from './application.dto';
 export * from './config.dto';
 export * from './community-group-admin-member.dto';
 export * from './community-group-admin.dto';

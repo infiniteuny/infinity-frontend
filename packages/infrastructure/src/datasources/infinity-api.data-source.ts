@@ -4,7 +4,7 @@ import axios, { AxiosInstance } from 'axios';
 export interface InfinityApiDataSource extends AxiosInstance {}
 
 export const infinityApiDataSourceImpl: InfinityApiDataSource = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_INFINITY_API_URL,
+  baseURL: process.env.NEXT_PUBLIC_INFINITY_API_URL?.replace(/\/+$/, ''),
   timeout:
     process.env.NEXT_PUBLIC_INFINITY_API_TIMEOUT != null
       ? Number(process.env.NEXT_PUBLIC_INFINITY_API_TIMEOUT)

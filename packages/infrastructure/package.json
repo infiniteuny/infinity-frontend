@@ -40,6 +40,7 @@
   },
   "dependencies": {
     "@better-auth/redis-storage": "1.7.28",
+    "@goauthentik/api": "2026.8.7",
     "axios": "1.21.1",
     "better-auth": "1.7.28",
     "effect": "3.22.5",

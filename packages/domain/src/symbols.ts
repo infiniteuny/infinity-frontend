@@ -174,6 +174,7 @@ export const SYMBOLS = {
   // Repositories
   AchievementLeaderboardRepository: Symbol.for('AchievementLeaderboardRepository'),
   AchievementRepository: Symbol.for('AchievementRepository'),
+  ApplicationRepository: Symbol.for('ApplicationRepository'),
   AuthRepository: Symbol.for('AuthRepository'),
   CommunityGroupAdminMemberRepository: Symbol.for('CommunityGroupAdminMemberRepository'),
   CommunityGroupAdminRepository: Symbol.for('CommunityGroupAdminRepository'),
@@ -213,6 +214,7 @@ export const SYMBOLS = {
   ConfigRepository: Symbol.for('ConfigRepository'),
   // Data sources
   AuthDataSource: Symbol.for('AuthDataSource'),
+  AuthentikCoreApiDataSource: Symbol.for('AuthentikCoreApiDataSource'),
   InfinityApiDataSource: Symbol.for('InfinityApiDataSource'),
   SessionStorageDataSource: Symbol.for('SessionStorageDataSource'),
 };
