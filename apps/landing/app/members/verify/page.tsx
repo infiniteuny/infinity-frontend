@@ -10,9 +10,9 @@ import { UserDto, UserMapper } from '@infiniteuny/infinity-infrastructure';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Cek Keanggotaan',
+  title: 'Cek Anggota',
   description:
-    'Verifikasi status keanggotaan resmi komunitas Teknologi Informasi INFINITE Universitas Negeri Yogyakarta menggunakan NIM.',
+    'Verifikasi status keanggotaan resmi organisasi INFINITE Universitas Negeri Yogyakarta.',
 };
 
 const STUDENT_ID_REGEX = /^\d{11}$/;
