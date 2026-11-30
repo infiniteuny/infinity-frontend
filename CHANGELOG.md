@@ -1,3 +1,12 @@
+## [1.5.1](https://github.com/infiniteuny/infinity-frontend/compare/v1.5.0...v1.5.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **landing:** Correct verify membership page title ([6c53832](https://github.com/infiniteuny/infinity-frontend/commit/6c538322bff4c45524978dff83d31548da36d705))
+
+
+
 # [1.5.0](https://github.com/infiniteuny/infinity-frontend/compare/v1.4.4...v1.5.0) (2026-11-30)
 
 
@@ -171,15 +180,6 @@
 ### Bug Fixes
 
 * **datasource:** Specify openid, email profile as oauth2 scope ([6fd538e](https://github.com/infiniteuny/infinity-frontend/commit/6fd538e15b27b06ad48e2b965f7da3e3911c7319))
-
-
-
-## [1.4.1](https://github.com/infiniteuny/infinity-frontend/compare/v1.4.0...v1.4.1) (2026-10-18)
-
-
-### Bug Fixes
-
-* **datasource:** Get email from ID token instead of access token ([c7ba07b](https://github.com/infiniteuny/infinity-frontend/commit/c7ba07b04ef414a8f119d27f0fbc6d0136ed3eb9))
 
 
 
