@@ -27,7 +27,7 @@ export const APP: {
   };
 } = {
   site: {
-    url: 'https://www.infiniteuny.id',
+    url: 'https://dash.infiniteuny.id',
     title: 'INFINITE Dashboard',
     tagline: "Let's Make Infinite Technology!",
     description:

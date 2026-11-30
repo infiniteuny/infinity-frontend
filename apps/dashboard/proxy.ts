@@ -39,6 +39,6 @@ export default async function proxy(req: NextRequest): Promise<Response | undefi
 
 export const config = {
   matcher: [
-    '/((?!auth(?:/|$)|login(?:/|$)|_next/static|_next/image|assets(?:/|$)|favicon\\.ico|_health(?:/|$)).*)',
+    '/((?!auth(?:/|$)|login(?:/|$)|_next/static|_next/image|assets(?:/|$)|favicon\\.ico|sitemap\\.xml(?:/|$)|_health(?:/|$)).*)',
   ],
 };
