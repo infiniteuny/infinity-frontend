@@ -5,5 +5,6 @@ export * from './main';
 export * from './navbar';
 export * from './navbar-dropdown-menu';
 export * from './navbar-menu';
+export * from './rich-text-viewer';
 export * from './section-header';
 export * from './view-tile';

@@ -35,7 +35,7 @@ export function ViewTile({ title, subtitle, icon, position = 'single' }: Props) 
       className={`flex w-full justify-start p-4 text-left select-text ${roundedClass}`}
     >
       {icon ? <Box className="flex w-10 items-center justify-center pr-4">{icon}</Box> : null}
-      <Box>
+      <Box className="min-w-0 flex-1">
         <Typography variant="body1" component="p" className="font-medium">
           {title}
         </Typography>

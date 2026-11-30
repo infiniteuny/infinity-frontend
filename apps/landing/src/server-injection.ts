@@ -62,6 +62,7 @@ import {
   GetCommunityGroupAdmins,
   GetCommunityGroupMembers,
   GetCommunityGroups,
+  GetCompetitionInstance,
   GetCompetitionInstances,
   GetCompetitions,
   GetCoreTeamMembers,
@@ -176,6 +177,9 @@ serverContainer
   .bind<GetCommunityGroupMembers>(SYMBOLS.GetCommunityGroupMembers)
   .to(GetCommunityGroupMembers);
 serverContainer.bind<GetCommunityGroups>(SYMBOLS.GetCommunityGroups).to(GetCommunityGroups);
+serverContainer
+  .bind<GetCompetitionInstance>(SYMBOLS.GetCompetitionInstance)
+  .to(GetCompetitionInstance);
 serverContainer
   .bind<GetCompetitionInstances>(SYMBOLS.GetCompetitionInstances)
   .to(GetCompetitionInstances);

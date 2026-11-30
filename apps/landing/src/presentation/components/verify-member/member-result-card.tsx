@@ -2,11 +2,11 @@
 
 import Link from 'next/link';
 import {
-  AccountBalanceOutlined,
+  AccountBalanceRounded,
   ArrowForwardRounded,
-  CalendarMonthOutlined,
-  SchoolOutlined,
-  StarsOutlined,
+  CalendarMonthRounded,
+  SchoolRounded,
+  StarsRounded,
   VerifiedRounded,
 } from '@mui/icons-material';
 import {
@@ -64,7 +64,7 @@ export function MemberResultCard({ user }: Props) {
           </Stack>
           {user.is_extraordinary && (
             <Chip
-              icon={<StarsOutlined fontSize="small" />}
+              icon={<StarsRounded fontSize="small" />}
               label="Anggota Luar Biasa"
               color="secondary"
               size="small"
@@ -115,22 +115,29 @@ export function MemberResultCard({ user }: Props) {
 
         <Divider className="my-6" />
 
-        <Grid container spacing={2}>
-          <Grid size={{ xs: 12, sm: 6 }}>
+        <Grid container spacing={0.5}>
+          <Grid size={12}>
             <ViewTile
-              icon={<AccountBalanceOutlined />}
+              icon={<AccountBalanceRounded />}
               title="Fakultas"
               subtitle={facultyDisplay}
+              position="top"
             />
-          </Grid>
-          <Grid size={{ xs: 12, sm: 6 }}>
-            <ViewTile icon={<SchoolOutlined />} title="Program Studi" subtitle={majorDisplay} />
           </Grid>
           <Grid size={12}>
             <ViewTile
-              icon={<CalendarMonthOutlined />}
+              icon={<SchoolRounded />}
+              title="Program Studi"
+              subtitle={majorDisplay}
+              position="middle"
+            />
+          </Grid>
+          <Grid size={12}>
+            <ViewTile
+              icon={<CalendarMonthRounded />}
               title="Periode Keanggotaan"
               subtitle={`${formatDate(user.start_date)} — ${formatDate(user.end_date)}`}
+              position="bottom"
             />
           </Grid>
         </Grid>
