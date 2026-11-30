@@ -53,6 +53,9 @@ const THEME_TOOLTIPS: Record<ThemeMode, string> = {
   system: 'Switch to light mode',
 };
 
+const DASHBOARD_NAME_REGEX = /^\s*(?:infinite\s+)?dashboard\s*$/i;
+const DASHBOARD_URL_REGEX = /^https?:\/\/dash\.infiniteuny\.id(?:[/:?#]|$)/i;
+
 type Props = {
   menus?: Required<
     PathMenu | UrlMenu | NestedMenu<Omit<PathMenu, 'icon'> | Omit<UrlMenu, 'icon'>>
@@ -66,6 +69,14 @@ export function InternalNavbar({ menus }: Props) {
 
   const session = useInternalStore((s) => s.session);
   const applications = useInternalStore((s) => s.applications);
+  const drawerApplications = useMemo(
+    () =>
+      applications.filter(
+        (app) =>
+          !DASHBOARD_NAME_REGEX.test(app.name) && !DASHBOARD_URL_REGEX.test(app.launchUrl ?? ''),
+      ),
+    [applications],
+  );
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const open = Boolean(anchorEl);
@@ -140,7 +151,7 @@ export function InternalNavbar({ menus }: Props) {
           )}
         </IconButton>
       </Tooltip>
-      <AppsDrawer apps={applications} />
+      <AppsDrawer apps={drawerApplications} />
       <IconButton
         onClick={handleClick}
         size="small"
