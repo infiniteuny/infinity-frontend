@@ -2,12 +2,7 @@
 
 import Link from 'next/link';
 import { AchievementLeaderboardDto } from '@infiniteuny/infinity-infrastructure';
-import {
-  ArrowForwardRounded,
-  EmojiEventsRounded,
-  Person,
-  StarsOutlined,
-} from '@mui/icons-material';
+import { ArrowForwardRounded, EmojiEventsRounded, Person } from '@mui/icons-material';
 import {
   Avatar,
   Box,
@@ -65,20 +60,9 @@ export function LeaderboardItemCard({ entry, rank, maxPoints }: Props) {
               </Avatar>
 
               <Box className="min-w-0 flex-1">
-                <Stack direction="row" className="flex-wrap items-center gap-1.5">
-                  <Typography variant="subtitle1" className="truncate font-bold">
-                    {memberName}
-                  </Typography>
-                  {user?.is_extraordinary && (
-                    <Chip
-                      icon={<StarsOutlined sx={{ fontSize: 13 }} />}
-                      label="Luar Biasa"
-                      color="secondary"
-                      size="small"
-                      className="h-5 text-[11px] font-semibold"
-                    />
-                  )}
-                </Stack>
+                <Typography variant="subtitle1" className="truncate font-bold">
+                  {memberName}
+                </Typography>
               </Box>
             </Stack>
 

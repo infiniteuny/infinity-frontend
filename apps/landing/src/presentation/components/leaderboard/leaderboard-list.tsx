@@ -9,7 +9,6 @@ import {
   Person,
   RestartAltRounded,
   SearchOffRounded,
-  StarsOutlined,
   WorkspacePremiumRounded,
 } from '@mui/icons-material';
 import {
@@ -19,7 +18,6 @@ import {
   Card,
   CardActionArea,
   CardContent,
-  Chip,
   Grid,
   Stack,
   Typography,
@@ -95,16 +93,6 @@ function PodiumCard({ item, maxPoints }: { item: RankedLeaderboardEntry; maxPoin
             <Typography variant="h6" className="leading-snug font-extrabold wrap-break-word">
               {memberName}
             </Typography>
-
-            {user?.is_extraordinary && (
-              <Chip
-                icon={<StarsOutlined sx={{ fontSize: 13 }} />}
-                label="Anggota Luar Biasa"
-                color="secondary"
-                size="small"
-                className="mt-2.5 h-5 text-[11px] font-semibold"
-              />
-            )}
           </Box>
 
           {/* Bottom Score Box */}
