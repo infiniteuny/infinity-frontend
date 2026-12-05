@@ -1,4 +1,4 @@
-FROM node:26.13.1-slim AS dependencies
+FROM node:26.14.0-slim AS dependencies
 
 # Set working directory
 WORKDIR /app
