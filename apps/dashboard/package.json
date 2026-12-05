@@ -16,15 +16,15 @@
     "@mui/x-data-grid": "9.18.0",
     "@mui/x-date-pickers": "9.18.0",
     "@next/third-parties": "16.4.6",
-    "@tiptap/core": "3.35.0",
-    "@tiptap/extension-text-align": "3.35.0",
-    "@tiptap/extensions": "3.35.0",
-    "@tiptap/pm": "3.35.0",
-    "@tiptap/react": "3.35.0",
-    "@tiptap/starter-kit": "3.35.0",
-    "@tiptap/static-renderer": "3.35.0",
-    "better-auth": "1.7.28",
-    "effect": "3.22.5",
+    "@tiptap/core": "3.35.1",
+    "@tiptap/extension-text-align": "3.35.1",
+    "@tiptap/extensions": "3.35.1",
+    "@tiptap/pm": "3.35.1",
+    "@tiptap/react": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
+    "@tiptap/static-renderer": "3.35.1",
+    "better-auth": "1.7.29",
+    "effect": "3.22.6",
     "inversify": "8.3.0",
     "luxon": "3.7.2",
     "next": "16.4.6",
@@ -34,7 +34,7 @@
     "react-pdf": "10.5.0",
     "react-toastify": "11.2.0",
     "reflect-metadata": "0.2.2",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "validator": "13.15.35",
     "zod": "4.6.7",
     "zustand": "5.1.0"
@@ -46,6 +46,6 @@
     "@infiniteuny/infinity-ui": "*",
     "@infiniteuny/infinity-utils": "*",
     "@types/luxon": "3.7.6",
-    "@types/validator": "13.15.10"
+    "@types/validator": "13.15.11"
   }
 }
