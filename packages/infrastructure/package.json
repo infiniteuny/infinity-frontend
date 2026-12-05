@@ -39,11 +39,11 @@
     }
   },
   "dependencies": {
-    "@better-auth/redis-storage": "1.7.28",
+    "@better-auth/redis-storage": "1.7.29",
     "@goauthentik/api": "2026.8.7",
     "axios": "1.21.1",
-    "better-auth": "1.7.28",
-    "effect": "3.22.5",
+    "better-auth": "1.7.29",
+    "effect": "3.22.6",
     "inversify": "8.3.0",
     "ioredis": "5.11.1",
     "luxon": "3.7.2",
