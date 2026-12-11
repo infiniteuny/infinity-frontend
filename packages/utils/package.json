@@ -15,8 +15,8 @@
     }
   },
   "dependencies": {
-    "@goauthentik/api": "2026.8.7",
-    "axios": "1.21.1"
+    "@goauthentik/api": "2026.11.0",
+    "axios": "1.22.0"
   },
   "devDependencies": {
     "@infiniteuny/infinity-domain": "*"
