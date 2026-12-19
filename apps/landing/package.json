@@ -18,7 +18,7 @@
     "@tiptap/starter-kit": "3.35.0",
     "@tiptap/static-renderer": "3.35.0",
     "better-auth": "1.7.28",
-    "effect": "3.22.5",
+    "effect": "4.2.1",
     "inversify": "8.3.0",
     "next": "16.4.6",
     "react": "19.3.1",
